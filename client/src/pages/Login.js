@@ -37,6 +37,45 @@ const Login = ({ setUser }) => {
     setError('Google Sign-in failed. Please try again.');
   };
 
+  const handleTestLogin = (role) => {
+    const testUsers = {
+      client: {
+        id: '507f1f77bcf86cd799439011',
+        email: 'client@example.com',
+        name: 'John Client',
+        role: 'client',
+        avatar: 'https://via.placeholder.com/40?text=JC',
+      },
+      support_engineer: {
+        id: '507f1f77bcf86cd799439012',
+        email: 'engineer@example.com',
+        name: 'Sarah Engineer',
+        role: 'support_engineer',
+        avatar: 'https://via.placeholder.com/40?text=SE',
+      },
+      admin: {
+        id: '507f1f77bcf86cd799439013',
+        email: 'admin@example.com',
+        name: 'Admin User',
+        role: 'admin',
+        avatar: 'https://via.placeholder.com/40?text=AD',
+      },
+    };
+
+    setLoading(true);
+    setTimeout(() => {
+      const user = testUsers[role];
+      const token = 'test-token-' + role + '-' + Date.now();
+      
+      localStorage.setItem('token', token);
+      localStorage.setItem('user', JSON.stringify(user));
+      
+      setUser(user);
+      navigate('/');
+      setLoading(false);
+    }, 500);
+  };
+
   return (
     <div className="login-container">
       <div className="login-card">
@@ -48,6 +87,37 @@ const Login = ({ setUser }) => {
         {error && <div className="error-message">{error}</div>}
 
         <div className="login-content">
+          <div className="test-login-section">
+            <p style={{ fontSize: '12px', color: '#666', marginBottom: '15px' }}>
+              🧪 <strong>Test Logins (Development)</strong>
+            </p>
+            <button
+              className="test-btn client-btn"
+              onClick={() => handleTestLogin('client')}
+              disabled={loading}
+            >
+              👤 Login as Client
+            </button>
+            <button
+              className="test-btn engineer-btn"
+              onClick={() => handleTestLogin('support_engineer')}
+              disabled={loading}
+            >
+              🔧 Login as Engineer
+            </button>
+            <button
+              className="test-btn admin-btn"
+              onClick={() => handleTestLogin('admin')}
+              disabled={loading}
+            >
+              👨‍💼 Login as Admin
+            </button>
+          </div>
+
+          <div style={{ textAlign: 'center', margin: '20px 0', color: '#999' }}>
+            <small>OR</small>
+          </div>
+
           <div className="google-signin">
             <GoogleLogin
               onSuccess={handleGoogleSuccess}
